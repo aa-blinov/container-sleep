@@ -1,6 +1,6 @@
 <script>
   import { Badge, Button, SelectField, TextField, Toaster, toast } from '@monos/ui';
-  import { Moon, Play, Plus, Sun, Trash2, Zap } from 'lucide-svelte';
+  import { Download, Moon, Play, Plus, Sun, Trash2, Zap } from 'lucide-svelte';
   import { onDestroy, onMount } from 'svelte';
   import {
     ENVS,
@@ -193,6 +193,28 @@
     persist();
   }
 
+  function downloadMapping() {
+    const payload = {
+      version: 1,
+      exportedAt: vnow().toISOString(),
+      containers: containers.map((c) => ({
+        name: c.name,
+        env: c.env,
+        idleTimeoutMin: c.idleTimeoutMin,
+        sleepMode: c.sleepMode,
+        status: c.status,
+      })),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'container-sleep-mapping.json';
+    link.click();
+    URL.revokeObjectURL(url);
+    toast({ title: 'Mapping downloaded', duration: 1800 });
+  }
+
   function toggleMode() {
     mode = mode === 'light' ? 'dark' : 'light';
     const root = document.documentElement;
@@ -332,6 +354,15 @@
             {/each}
           </ul>
         {/if}
+        <div class="mt-3 border-t border-line pt-3">
+          <Button variant="secondary" size="sm" full on:click={downloadMapping} disabled={containers.length === 0}>
+            <Download class="h-3.5 w-3.5" />
+            <span>Export mapping JSON</span>
+          </Button>
+          <p class="mt-2 text-[11px] leading-relaxed text-ink-faint">
+            Fed to the local watcher (`scripts/watcher.py`) or your CI runner, this executes the real stop/start on Docker.
+          </p>
+        </div>
       </section>
 
       <section class="rounded-ui border border-line bg-surface p-3.5" aria-label="Activity log">

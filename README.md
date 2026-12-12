@@ -28,6 +28,7 @@ Then open the local URL Vite prints (usually http://localhost:5173). The product
 - **Money, made visible.** Sleeping time is banked per container at its environment rate (dev, staging), and the fleet header totals saved dollars live as the simulated clock runs.
 - **Time travel.** Fast-forward one hour or one day (or fall back to real time) to rehearse a weekend of idleness in seconds. Tape, log and clock offset persist in this browser between visits.
 - **Light and dark themes.** Built from the house `@monos/ui` kit (gruvbox theme), remembered across visits.
+- **Runs against your real containers.** Export the fleet mapping and drive local Docker with the bundled watcher (stop or pause by CPU activity, verified end to end), or copy the Fly.io / Cloud Run settings from `docs/local-setup.md`.
 
 ## Screenshots
 
@@ -47,6 +48,10 @@ Then open the local URL Vite prints (usually http://localhost:5173). The product
 ## How it works
 
 All lifecycle logic is a pure module, `src/lib/containersleep.js`, with time as an explicit argument: `createContainer` stamps the idle clock, `recordRequest` resets it or starts a wake with queued requests, `sleepNow` forces sleep, and `tickContainers` applies idle timeouts and wake completions, returning transition events. Savings accrue from banked sleep duration at the environment rate, including time still being slept right now. `src/App.svelte` is the browser shell on `@monos/ui` components: a one-second tick drives the engine with virtual now (real time plus the persisted offset), renders idle burn-down bars, and logs every transition. This page models the control plane; your proxy or runner executes the real stop/start on incoming traffic, the same split Fly Proxy and Cloud Run implement server-side.
+
+## Run it against real containers
+
+The page models the control plane; execution paths by platform are documented in [docs/local-setup.md](docs/local-setup.md): three Fly.io settings lines for Fly Machines, min-instances tuning for Cloud Run, or the bundled `scripts/watcher.py` against your local Docker Compose stack using the mapping exported from the fleet panel (stop and suspend modes both verified against real Docker).
 
 ## Development
 

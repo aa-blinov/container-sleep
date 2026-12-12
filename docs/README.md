@@ -11,6 +11,7 @@
 | Document | What it covers |
 | --- | --- |
 | [architecture.md](architecture.md) | How Container Sleep is put together, and why. |
+| [local-setup.md](local-setup.md) | Running it against real containers: Fly.io, Cloud Run, local Docker watcher. |
 | [../README.md](../README.md) | The front door: what it does and how to run it. |
 
 ## Reading order

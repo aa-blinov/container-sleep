@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "containers": [
+    { "name": "web", "env": "development", "idleTimeoutMin": 30, "sleepMode": "stop", "status": "running" },
+    { "name": "api", "env": "staging", "idleTimeoutMin": 60, "sleepMode": "suspend", "status": "running" },
+    { "name": "worker", "env": "development", "idleTimeoutMin": 15, "sleepMode": "stop", "status": "running" }
+  ]
+}

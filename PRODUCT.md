@@ -32,6 +32,7 @@ Confirmed capabilities:
 - Simulated clock with hour/day fast-forward and reset; tape, log and offset persist in browser storage.
 - Savings accounting per container at environment rates, banked sleep time and a fleet total in the header.
 - Seeded demo fleet covering running, sleeping, starting, exempt-production and about-to-sleep states. Light/dark themes from the house kit.
+- Local execution path: mapping JSON export from the UI plus a bundled Docker watcher (`scripts/watcher.py`) that stops or pauses idle Compose services by CPU activity, with Fly.io and Cloud Run settings documented in `docs/local-setup.md`.
 
 Constraints that future work must preserve:
 

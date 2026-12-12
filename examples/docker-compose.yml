@@ -1,0 +1,19 @@
+# Minimal fleet for trying Container Sleep locally.
+#   docker compose -f examples/docker-compose.yml up -d
+#   python scripts/watcher.py watch --mapping mapping.json --compose examples/docker-compose.yml
+services:
+  web:
+    image: python:3-alpine
+    command: python -m http.server 8000
+    ports:
+      - "8000:8000"
+
+  api:
+    image: python:3-alpine
+    command: python -m http.server 8001
+    ports:
+      - "8001:8001"
+
+  worker:
+    image: busybox:latest
+    command: sleep infinity

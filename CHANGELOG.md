@@ -4,6 +4,10 @@ All notable changes to Container Sleep. Versions are ordered newest first.
 
 ## [Unreleased]
 
+### Added
+
+- Local execution path: fleet mapping JSON export from the UI, a stdlib-only Docker watcher (`scripts/watcher.py`, stop via compose stop and suspend via pause, CPU-activity idle detection, dry-run mode), a starter compose stack under `examples/`, and `docs/local-setup.md` covering Fly.io autostop, Cloud Run minimum instances and the local watcher. Both sleep modes were verified against real containers.
+
 ## 0.1.0 (2026-12-12)
 
 ### Added
