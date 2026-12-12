@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="gruvbox" data-mode="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Container Sleep automatically stops idle containers and wakes them on the next request. Rehearse scale-to-zero policies in the browser." />
+    <title>Container Sleep — Stop Idle. Wake on Request.</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23282828'/%3E%3Cpath d='M20 5a8 8 0 1 0 7 13A9 9 0 0 1 20 5z' fill='%23fabd2f'/%3E%3C/svg%3E"
+    />
+    <script>
+      try {
+        var m = localStorage.getItem('container-sleep:mode');
+        if (m === 'light' || m === 'dark') {
+          document.documentElement.setAttribute('data-mode', m);
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
